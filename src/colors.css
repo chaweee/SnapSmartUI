@@ -1,0 +1,21 @@
+:root {
+  /* Primary Colors */
+  --primary: #2E6F40;
+  --primary-dark: #253D2C;
+  --primary-light: #4A9D5F;
+  
+  /* Secondary Colors */
+  --secondary: #68BA7F;
+  --secondary-light: #A8D5BA;
+  
+  /* Accent Colors */
+  --accent: #CFFFDC;
+  --accent-dark: #7FB3A0;
+  
+  /* Neutrals */
+  --white: #FFFFFF;
+  --light-gray: #F5F5F5;
+  --medium-gray: #CCCCCC;
+  --dark-gray: #333333;
+  --text-gray: #666666;
+}
