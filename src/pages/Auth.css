@@ -89,6 +89,23 @@
   font-size: 1rem;
 }
 
+.admin-hint {
+  background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+  border-left: 4px solid var(--primary);
+  padding: 1rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  color: var(--primary);
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.admin-hint strong {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
+}
+
 .auth-form {
   display: flex;
   flex-direction: column;
@@ -229,3 +246,4 @@
     display: none;
   }
 }
+

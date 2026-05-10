@@ -50,6 +50,13 @@ function Navbar({ isLoggedIn, user, setIsLoggedIn }) {
               </Link>
             </li>
           )}
+          {isLoggedIn && (user?.role === 'admin' || user?.role === 'administrator') && (
+            <li className="nav-item">
+              <Link to="/admin/dashboard" className="nav-link admin-link" onClick={() => setMobileMenuOpen(false)}>
+                ⚙️ Admin Panel
+              </Link>
+            </li>
+          )}
           <li className="nav-item">
             <Link to="/chat" className="nav-link" onClick={() => setMobileMenuOpen(false)}>
               Chat

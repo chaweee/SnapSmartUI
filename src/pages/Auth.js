@@ -10,7 +10,9 @@ function Auth({ setIsLoggedIn, setUser }) {
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
   const [formData, setFormData] = useState({
-    name: '',
+    firstName: '',
+    lastName: '',
+    mi: '',
     email: '',
     phone: '',
     password: '',
@@ -43,16 +45,15 @@ function Auth({ setIsLoggedIn, setUser }) {
     }
 
     if (!isLogin) {
-      if (!formData.name) {
-        newErrors.name = 'Full name is required';
-      }
-
+      if (!formData.firstName) newErrors.firstName = 'Required';
+      if (!formData.lastName) newErrors.lastName = 'Required';
+      
       if (!formData.phone) {
         newErrors.phone = 'Phone number is required';
       }
 
       if (!formData.confirmPassword) {
-        newErrors.confirmPassword = 'Please confirm your password';
+        newErrors.confirmPassword = 'Confirm password';
       } else if (formData.password !== formData.confirmPassword) {
         newErrors.confirmPassword = 'Passwords do not match';
       }
@@ -65,22 +66,43 @@ function Auth({ setIsLoggedIn, setUser }) {
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    if (!validateForm()) {
-      return;
-    }
+    if (!validateForm()) return;
+
+    const isAdmin = formData.email === 'admin@snapsmart.com' && formData.password === 'admin123';
+
+    // Construct full name for the user object
+    const displayFullName = isLogin 
+      ? formData.email.split('@')[0] 
+      : `${formData.firstName} ${formData.mi ? formData.mi + '. ' : ''}${formData.lastName}`;
 
     const user = {
-      name: isLogin ? formData.email.split('@')[0] : formData.name,
+      name: displayFullName,
+      firstName: formData.firstName,
+      lastName: formData.lastName,
+      mi: formData.mi,
       email: formData.email,
       phone: formData.phone || '',
-      password: formData.password
+      role: isAdmin ? 'admin' : 'user'
     };
 
     setUser(user);
     setIsLoggedIn(true);
     localStorage.setItem('snapsmart_user', JSON.stringify(user));
-
     navigate('/');
+  };
+
+  const toggleMode = () => {
+    setIsLogin(!isLogin);
+    setFormData({
+      firstName: '',
+      lastName: '',
+      mi: '',
+      email: '',
+      phone: '',
+      password: '',
+      confirmPassword: ''
+    });
+    setErrors({});
   };
 
   return (
@@ -91,28 +113,58 @@ function Auth({ setIsLoggedIn, setUser }) {
           <p>{isLogin ? 'Sign in to your account' : 'Join SNAPSMART today'}</p>
         </div>
 
+        {isLogin && (
+          <div className="admin-hint">
+            <strong>🔐 Test Admin Access:</strong> admin@snapsmart.com / admin123
+          </div>
+        )}
+
         <form className="auth-form" onSubmit={handleSubmit}>
           {!isLogin && (
-            <div className="form-group">
-              <label htmlFor="name">
-                <FaUser /> Full Name
-              </label>
-              <input
-                type="text"
-                id="name"
-                name="name"
-                value={formData.name}
-                onChange={handleChange}
-                placeholder="Your full name"
-              />
-              {errors.name && <span className="error-message">{errors.name}</span>}
+            <div className="name-grid">
+              <div className="form-group">
+                <label htmlFor="firstName"><FaUser /> First Name</label>
+                <input
+                  type="text"
+                  id="firstName"
+                  name="firstName"
+                  value={formData.firstName}
+                  onChange={handleChange}
+                  placeholder="Juan"
+                />
+                {errors.firstName && <span className="error-message">{errors.firstName}</span>}
+              </div>
+
+              <div className="form-group">
+                <label htmlFor="mi">M.I.</label>
+                <input
+                  type="text"
+                  id="mi"
+                  name="mi"
+                  maxLength="2"
+                  value={formData.mi}
+                  onChange={handleChange}
+                  placeholder="D"
+                />
+              </div>
+
+              <div className="form-group">
+                <label htmlFor="lastName">Last Name</label>
+                <input
+                  type="text"
+                  id="lastName"
+                  name="lastName"
+                  value={formData.lastName}
+                  onChange={handleChange}
+                  placeholder="Dela Cruz"
+                />
+                {errors.lastName && <span className="error-message">{errors.lastName}</span>}
+              </div>
             </div>
           )}
 
           <div className="form-group">
-            <label htmlFor="email">
-              <FaEnvelope /> Email Address
-            </label>
+            <label htmlFor="email"><FaEnvelope /> Email Address</label>
             <input
               type="email"
               id="email"
@@ -126,9 +178,7 @@ function Auth({ setIsLoggedIn, setUser }) {
 
           {!isLogin && (
             <div className="form-group">
-              <label htmlFor="phone">
-                <FaPhone /> Phone Number
-              </label>
+              <label htmlFor="phone"><FaPhone /> Phone Number</label>
               <input
                 type="tel"
                 id="phone"
@@ -142,9 +192,7 @@ function Auth({ setIsLoggedIn, setUser }) {
           )}
 
           <div className="form-group">
-            <label htmlFor="password">
-              <FaLock /> Password
-            </label>
+            <label htmlFor="password"><FaLock /> Password</label>
             <div className="password-input">
               <input
                 type={showPassword ? 'text' : 'password'}
@@ -152,7 +200,7 @@ function Auth({ setIsLoggedIn, setUser }) {
                 name="password"
                 value={formData.password}
                 onChange={handleChange}
-                placeholder="Enter your password"
+                placeholder="••••••••"
               />
               <button
                 type="button"
@@ -167,9 +215,7 @@ function Auth({ setIsLoggedIn, setUser }) {
 
           {!isLogin && (
             <div className="form-group">
-              <label htmlFor="confirmPassword">
-                <FaLock /> Confirm Password
-              </label>
+              <label htmlFor="confirmPassword"><FaLock /> Confirm Password</label>
               <div className="password-input">
                 <input
                   type={showConfirmPassword ? 'text' : 'password'}
@@ -177,7 +223,7 @@ function Auth({ setIsLoggedIn, setUser }) {
                   name="confirmPassword"
                   value={formData.confirmPassword}
                   onChange={handleChange}
-                  placeholder="Confirm your password"
+                  placeholder="••••••••"
                 />
                 <button
                   type="button"
@@ -199,21 +245,7 @@ function Auth({ setIsLoggedIn, setUser }) {
         <div className="auth-footer">
           <p>
             {isLogin ? "Don't have an account? " : 'Already have an account? '}
-            <button
-              type="button"
-              className="toggle-form-btn"
-              onClick={() => {
-                setIsLogin(!isLogin);
-                setFormData({
-                  name: '',
-                  email: '',
-                  phone: '',
-                  password: '',
-                  confirmPassword: ''
-                });
-                setErrors({});
-              }}
-            >
+            <button type="button" className="toggle-form-btn" onClick={toggleMode}>
               {isLogin ? 'Sign Up' : 'Sign In'}
             </button>
           </p>

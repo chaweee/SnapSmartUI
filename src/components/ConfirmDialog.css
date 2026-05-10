@@ -1,0 +1,92 @@
+.confirm-dialog-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+  padding: 20px 0;
+}
+
+.confirm-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+}
+
+.confirm-icon-warning {
+  background: #fef3c7;
+}
+
+.confirm-icon-danger {
+  background: #fee2e2;
+}
+
+.confirm-icon-info {
+  background: #dbeafe;
+}
+
+.confirm-dialog-content p {
+  margin: 0;
+  font-size: 15px;
+  color: #4b5563;
+  line-height: 1.5;
+  max-width: 300px;
+}
+
+.btn-cancel-dialog {
+  padding: 10px 20px;
+  border: 1px solid #d1d5db;
+  background: white;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #374151;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-cancel-dialog:hover {
+  background: #f3f4f6;
+  border-color: #9ca3af;
+}
+
+.btn-confirm {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-confirm-warning {
+  background: #f59e0b;
+  color: white;
+}
+
+.btn-confirm-warning:hover {
+  background: #d97706;
+}
+
+.btn-confirm-danger {
+  background: #ef4444;
+  color: white;
+}
+
+.btn-confirm-danger:hover {
+  background: #dc2626;
+}
+
+.btn-confirm-info {
+  background: #3b82f6;
+  color: white;
+}
+
+.btn-confirm-info:hover {
+  background: #2563eb;
+}

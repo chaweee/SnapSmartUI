@@ -22,17 +22,26 @@
 
 .packages-grid {
   display: grid;
+  /* Use '1fr' to ensure all items in a row take up equal height */
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   gap: 2rem;
   margin-bottom: 4rem;
+  /* Ensures items stretch to fill the grid row height */
+  align-items: stretch; 
 }
 
 .package-card {
+  position: relative;
   background: white;
   border-radius: 10px;
   padding: 2rem;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
   transition: all 0.3s;
+  
+  /* FIXED: Flex column allows content to push the button down */
+  display: flex;
+  flex-direction: column;
+  height: 100%; 
 }
 
 .package-card:hover {
@@ -42,19 +51,59 @@
 
 .package-card.highlighted {
   border: 2px solid var(--primary);
-  transform: scale(1.05);
+  /* Use a smaller scale to avoid clipping grid neighbors */
+  transform: scale(1.02); 
 }
 
-.badge {
-  position: absolute;
-  top: -10px;
-  left: 20px;
+/* FIXED: This makes the features list grow to fill empty space, 
+   pushing the button to the absolute bottom of the card */
+.features-list {
+  list-style: none;
+  margin-bottom: 1.5rem;
+  flex-grow: 1; 
+}
+
+.features-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+  color: var(--text-gray);
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid #eee;
+}
+
+/* FIXED: Button styling to ensure it stays consistent */
+.book-package-btn {
+  margin-top: auto; /* Final safeguard to keep button at bottom */
+  display: block;
+  width: 100%;
+  text-align: center;
   background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
   color: white;
-  padding: 0.5rem 1rem;
+  padding: 0.75rem;
+  border-radius: 8px;
+  font-weight: bold;
+  text-decoration: none;
+  transition: all 0.3s;
+  border: none;
+  cursor: pointer;
+}
+
+/* Fix for the badge positioning */
+.badge {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%); /* Center the badge */
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: white;
+  padding: 0.5rem 1.2rem;
   border-radius: 20px;
   font-size: 0.85rem;
   font-weight: bold;
+  white-space: nowrap;
+  z-index: 10;
 }
 
 .package-card h2 {

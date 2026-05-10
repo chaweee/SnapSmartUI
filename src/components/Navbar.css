@@ -66,6 +66,19 @@
   border-bottom-color: var(--accent);
 }
 
+.nav-link.admin-link {
+  background-color: rgba(255, 193, 7, 0.2);
+  padding: 0.5rem 0.75rem;
+  border-radius: 5px;
+  border: 1px solid rgba(255, 193, 7, 0.5);
+}
+
+.nav-link.admin-link:hover {
+  background-color: rgba(255, 193, 7, 0.4);
+  border-bottom-color: transparent;
+  border-color: var(--accent);
+}
+
 .auth-section {
   display: flex;
   align-items: center;

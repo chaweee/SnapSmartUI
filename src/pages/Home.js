@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { FaCamera, FaBook, FaChartLine, FaComments } from 'react-icons/fa';
 import './Home.css';
+import companyLogo from '../assets/logo.png';
 
 function Home() {
   return (
@@ -14,10 +15,15 @@ function Home() {
           <Link to="/book-now" className="cta-button">
             Book Your Session
           </Link>
+          
         </div>
+        {/* Step 3: Replace the icon with your logo image */}
         <div className="hero-image">
-          <FaCamera className="hero-icon" />
+          {/* We'll use the existing hero-icon class initially for basic sizing, but will refine it in CSS */}
+          <img src={companyLogo} alt="SNAPSMART Logo" className="hero-logo" />
         </div>
+      
+
       </section>
 
       <section className="features">

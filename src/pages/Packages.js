@@ -28,7 +28,7 @@ function Packages() {
     },
     {
       id: 2,
-      name: 'Elegance',
+      name: 'Deluxe',
       price: '₱15,000',
       type: 'Photo & Video',
       description: 'Complete coverage with photographer and videographer',
@@ -47,7 +47,7 @@ function Packages() {
     },
     {
       id: 3,
-      name: 'Classic',
+      name: 'Elegance',
       price: '₱8,500',
       type: 'Photo Only',
       description: 'Professional photography coverage',
@@ -58,12 +58,14 @@ function Packages() {
         'Pre-Nuptial Shoot',
         '2pcs 8Rsize Picture w/ Elegant Frame',
         '2x3 Tarpaulin',
-        'Softcopy on 32gb FLASHDRIVE'
+        'Softcopy on 32gb FLASHDRIVE',
+        'High-Resolution Processing',
+        'Professional Shoot Coverage'
       ]
     },
     {
       id: 4,
-      name: 'Memories',
+      name: 'Classic',
       price: '₱3,500',
       priceWithPhotoshoot: '₱5,000',
       type: 'Soft Copies Only',
@@ -71,14 +73,48 @@ function Packages() {
       bookingKey: 'Memories - ₱3,500',
       features: [
         'Whole Event Soft Copies',
-        'FREE 32gb Flashdrive'
+        'FREE 32gb Flashdrive',
+        'High-Resolution Processing',
+        'Professional Shoot Coverage'
       ],
       featuresWithPhotoshoot: [
         'Whole Event Soft Copies',
         'FREE 32gb Flashdrive',
-        'Professional Photoshoot Coverage'
+        'Professional Photoshoot Coverage',
       ],
       hasPhotoshootOption: true
+    },
+
+    {
+      id: 5,
+      name: 'Memories',
+      price: '₱3,000',
+      type: 'Photoshoot Only',
+      description: 'Pure photoshoot session for any occasion',
+      bookingKey: 'Photoshoot Only - ₱3,000',
+      features: [
+        '3 Hours Unlimited Shots',
+        'Professional Photographer',
+        'Free Soft Copies',
+        'FREE 8gb Flashdrive',
+        'High-Resolution Processing'
+      ]
+    },
+
+    {
+      id: 6,
+      name: 'Film',
+      price: '₱5,000',
+      type: 'Videdo Only',
+      description: 'Pure videography session for any occasion',
+      bookingKey: 'Video Only - ₱5,000',
+      features: [
+        'Whole Event Videography Coverage',
+        'Professional Videographer',
+        'Free Soft Copies',
+        'FREE 8gb Flashdrive',
+        'High-Resolution Processing'
+      ]
     }
   ];
 

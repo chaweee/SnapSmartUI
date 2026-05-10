@@ -52,7 +52,7 @@
 }
 
 .filter-btn.active {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #2e6f40 0%, #2e6f40 100%);
   border-color: #667eea;
   color: white;
 }
@@ -69,7 +69,7 @@
   padding: 1.5rem;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
   transition: all 0.3s;
-  border-left: 4px solid #667eea;
+  border-left: 4px solid #2e6f40;
 }
 
 .booking-card:hover {
@@ -96,7 +96,7 @@
 }
 
 .package-badge {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #2e6f40 0%, #764ba2 100%);
   color: white;
   padding: 0.4rem 0.8rem;
   border-radius: 20px;
@@ -208,7 +208,7 @@
 }
 
 .gallery-btn {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #667eea 0%, #2e6f40 100%);
   color: white;
   padding: 0.5rem 1rem;
   border-radius: 5px;
@@ -241,7 +241,7 @@
 }
 
 .confirm-btn, .review-btn, .contact-btn, .gallery-btn {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #2e6f40 0%, #2e6f40 100%);
   color: white;
 }
 
